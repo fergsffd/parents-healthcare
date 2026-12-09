@@ -4,7 +4,7 @@
 | Item | Detail | Status |
 |---|---|---|
 | Medicare Advantage plan | SummaCare Topaz (HMO) | reported (SummaCare HMO, contract H3660, confirmed by EOB 2026-02-25; plan name not on EOB) |
-| Plan under consideration | Zing Select Care (OH) | evaluating — Annual Enrollment ends 2026-12-07 |
+| 2027 plan | Staying on SummaCare Topaz (HMO); Zing Select Care considered and declined | reported (CJ, 2026-12-09) |
 | Member ID (last 4) | 9500 | confirmed (EOB 2026-02-25) |
 | Group number (last 4) | 2026: 0ESB on claim EOBs, 6330 on quarterly EOBs. 2025: 6649 | confirmed (EOBs 2026-02-25 through 2026-10-12) |
 | Medicare MBI (last 4) | | |
@@ -26,7 +26,7 @@ See `providers.md` (tag: Karen).
 ## Medications
 | Medication | Dose | Prescriber | Pharmacy | Notes |
 |---|---|---|---|---|
-| Cyclosporine ophthalmic emulsion (generic Restasis) | 0.05%, single-use droppers, 60/fill | | Walgreens #5324 | Dry eye. Copay $214.39/fill. 12 refills left. Recommended refill 2026-07-27 (overdue as of 2026-10-29). Key drug for 2027 plan comparison. |
+| Cyclosporine ophthalmic emulsion (generic Restasis) | 0.05%, single-use droppers, 60/fill | | Walgreens #5324 | Dry eye. Copay $214.39/fill. 12 refills left. Recommended refill 2026-07-27 (overdue as of 2026-10-29). Check its tier and cost under Topaz 2027 (open item #8). |
 | Famotidine | 20 mg tablet, 60/fill | | CVS #11155 | Copay $0. 3 refills left. Recommended refill 2026-09-22 (overdue). |
 | Cetirizine HCl | 10 mg tablet, 90/fill | | CVS #11155 | Copay $0. 1 refill left. Recommended refill 2026-10-10 (overdue). |
 | Montelukast sodium | 10 mg tablet, 30/fill | | CVS #11155 | Copay $0. 0 refills left; next fill 2026-11-19 needs a new prescription. |
