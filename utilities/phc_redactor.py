@@ -337,6 +337,7 @@ def find_by_regex(text: str) -> list:
 # and bounded-regex redaction both miss a card buried in such a run.
 _LONG_RUN = 20
 _DIGIT_RUN_RE = re.compile(r"\d{13,}")
+_EMBED_TYPES = {"Card number", "Bank account number", "Patient account number"}
 
 
 def mask_embedded_numbers(text: str, items: list) -> tuple[str, list]:
@@ -344,12 +345,17 @@ def mask_embedded_numbers(text: str, items: list) -> tuple[str, list]:
     1. Any digit run of _LONG_RUN+ digits is masked whole: no PHC identifier is
        that long, and it catches a card even when nothing else in the document
        revealed the card's last 4.
-    2. A 14-19 digit run containing a 13-19 digit window that has a card IIN,
-       passes Luhn, and ends in the last 4 of a card found in this document is
-       masked whole. The last-4 condition keeps false hits out: a windowed Luhn
-       check on its own passes roughly 1 window in 10."""
-    card_last4 = {re.sub(r"\D", "", it["value"])[-4:]
-                  for it in items if it["type"] == "Card number"}
+    2. A 13-19 digit run containing the last 4 of a card, bank account, or
+       patient account number found in this document is masked whole. This
+       catches a number run together with other fields, card or not. As in
+       redact_text, a run labeled as a claim/NPI/reference number is kept,
+       unless the match is a card."""
+    last4 = {}
+    for it in items:
+        if it["type"] in _EMBED_TYPES:
+            digits = re.sub(r"\D", "", it["value"])
+            if len(digits) >= 8:
+                last4.setdefault(digits[-4:], it["type"])
     added = []
 
     def sub(m):
@@ -357,12 +363,14 @@ def mask_embedded_numbers(text: str, items: list) -> tuple[str, list]:
         if len(run) >= _LONG_RUN:
             added.append({"type": "Long digit run", "source": f"{len(run)} digits"})
             return "[REDACTED:Long digit run]"
-        for size in range(13, len(run)):
-            for i in range(len(run) - size + 1):
-                w = run[i:i + size]
-                if w[-4:] in card_last4 and _CARD_IIN_RE.match(w) and _luhn_ok(w):
-                    added.append({"type": "Card number", "source": "embedded in digit run"})
-                    return "[REDACTED:Card number]"
+        for tail, kind in last4.items():
+            if tail not in run:
+                continue
+            if kind != "Card number" and _KEEP_CONTEXT_RE.search(
+                    m.string[max(0, m.start() - 30): m.start()]):
+                continue
+            added.append({"type": kind, "source": "embedded in digit run"})
+            return f"[REDACTED:{kind}]"
         return run
 
     return _DIGIT_RUN_RE.sub(sub, text), added
