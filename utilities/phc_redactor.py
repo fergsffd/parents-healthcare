@@ -331,6 +331,42 @@ def find_by_regex(text: str) -> list:
                                           "source": "regex"})
     return list(found.values())
 
+
+# Statement payment coupons print an OCR line that runs the full card number
+# together with balances and dates (e.g. 51 digits, card at offset 35). Exact-string
+# and bounded-regex redaction both miss a card buried in such a run.
+_LONG_RUN = 20
+_DIGIT_RUN_RE = re.compile(r"\d{13,}")
+
+
+def mask_embedded_numbers(text: str, items: list) -> tuple[str, list]:
+    """Second pass over already-redacted text.
+    1. Any digit run of _LONG_RUN+ digits is masked whole: no PHC identifier is
+       that long, and it catches a card even when nothing else in the document
+       revealed the card's last 4.
+    2. A 14-19 digit run containing a 13-19 digit window that has a card IIN,
+       passes Luhn, and ends in the last 4 of a card found in this document is
+       masked whole. The last-4 condition keeps false hits out: a windowed Luhn
+       check on its own passes roughly 1 window in 10."""
+    card_last4 = {re.sub(r"\D", "", it["value"])[-4:]
+                  for it in items if it["type"] == "Card number"}
+    added = []
+
+    def sub(m):
+        run = m.group()
+        if len(run) >= _LONG_RUN:
+            added.append({"type": "Long digit run", "source": f"{len(run)} digits"})
+            return "[REDACTED:Long digit run]"
+        for size in range(13, len(run)):
+            for i in range(len(run) - size + 1):
+                w = run[i:i + size]
+                if w[-4:] in card_last4 and _CARD_IIN_RE.match(w) and _luhn_ok(w):
+                    added.append({"type": "Card number", "source": "embedded in digit run"})
+                    return "[REDACTED:Card number]"
+        return run
+
+    return _DIGIT_RUN_RE.sub(sub, text), added
+
 # ---------------------------------------------------------------------------
 # Claude API
 # ---------------------------------------------------------------------------
@@ -511,6 +547,8 @@ def process_file(path: Path, patient: str) -> bool:
             dedup.setdefault(it["value"], it)
         items = list(dedup.values())
         redacted, n = redact_text(text, items)
+        redacted, embedded = mask_embedded_numbers(redacted, items)
+        n += len(embedded)
         meta = ({"sender": "unknown", "document_type": "plan materials",
                  "document_date": "unknown"} if reference else detect_metadata(redacted))
         log.info("  %d identifier(s), %d replacement(s); %s %s from %s",
@@ -534,6 +572,8 @@ def process_file(path: Path, patient: str) -> bool:
             f.write(f"# Redactions ({n}):\n")
             for it in items:
                 f.write(f"#   {it['type']}: {masked(it)} ({it['source']})\n")
+            for it in embedded:
+                f.write(f"#   {it['type']}: [REDACTED:{it['type']}] ({it['source']})\n")
             f.write("\n" + "=" * 60 + "\n\n")
             f.write(redacted)
     except Exception as e:
