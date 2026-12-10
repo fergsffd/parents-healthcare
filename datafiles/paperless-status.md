@@ -26,7 +26,7 @@ CJ is verifying that he has a working login for every account. When an account i
 | Gmail hawkeye1sv@ | acct | ? | n/a | Forwards to CJ (PHC/William). Access check 2026-12-10: confirm CJ can log in. Also check the password and recovery options. |
 | Outlook hawkeye-sv@ | acct | ? | n/a | Older address (seen 2018–2019). Find out whether any plan or provider still uses it. |
 | Pharmacy (TBD) | — | — | — | Unknown. Medicare.gov claims or an MSN should name it. |
-| Wellcare Value Script (Part D, from 2027-01-01) | — | — | — | Paper enrollment letter received 2026-10-29. Next: register at wellcare.com (Login/Register), set paperless delivery, and use hawkeye1sv@ as the email. |
+| Wellcare Value Script (Part D, from 2027-01-01) | acct | login | paperless | Member portal registered; CJ logged in 2026-12-10. Paperless delivery set to hawkeye1sv@ and premium set to SS withholding (2026-12-10). Temporary ID card downloaded. Remaining: add CJ as authorized rep if offered, and check the LEP months. |
 | Social Security (my Social Security) | acct | proxy | — | Account exists. CJ holds William's own login (reported 2026-11-08). Next: switch notices to online-only where SSA allows it; download a BEV letter to confirm his MBI and Part B withholding. |
 
 ## Marlene

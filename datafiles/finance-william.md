@@ -10,6 +10,10 @@ Scope: Social Security income and medical costs only. Not uploaded to Project Kn
 |---|---|---|---|---|---|
 | Social Security | unknown | Part B presumably $202.90 (unconfirmed) | $2,488.90 | 4th Wednesday | net confirmed (bank statement 2026-11-16); gross needs a BEV letter |
 
+## Expected 2027 changes
+- Wellcare Value Script premium of $66.90/mo ($5.30 plan + $61.60 LEP) is expected to be withheld from SS starting 2027-01 (reported 2026-12-10). The net deposit should drop by that amount, plus any 2027 COLA and Part B premium change. Verify against the January and February deposits (open item #23).
+- Part D out-of-pocket is capped at $2,400 for 2027.
+
 ## Social Security deposits
 | Date | Net amount | Expected net | Difference | Source |
 |---|---|---|---|---|
