@@ -8,7 +8,7 @@
 | Member ID (last 4) | 6658 (Anthem); group last 4 PWPO | confirmed (Anthem bill 2026-11-14) |
 | Medicare MBI (last 4) | | |
 | Part D | Wellcare Value Script (PDP) S4802-163, effective 2027-01-01. RxID last 4 5449, RxGroup last 4 2FGA, BIN 610014, PCN MEDDPRIME. Application 216252010 received 2026-10-25. Premium $66.90/mo = $5.30 plan + **$61.60 late-enrollment penalty** (LEP carried over from a prior plan). Payment method (SS withholding vs. billed) unknown. Member Services 888-550-5252. 2026 Part D plan: HealthSpring (plan name not stated; pharmacy benefit via Express Scripts) | confirmed (Wellcare letter 2026-10-29; HealthSpring member-portal email 2026-11-11) |
-| Social Security | Net deposit $2,488.90 on 2026-10-28 (4th-Wednesday payment), into the joint U.S. Bank checking. Gross and withholdings unknown; get a BEV letter from my Social Security | confirmed (bank statement 2026-11-16) |
+| Social Security | See finance-william.md |  |
 | Supplemental / Medigap | Anthem Blue Cross Medicare Supplement **Plan G**. Premium for 2026-12: $367.69 base − $2.00 EFT discount − $36.77 household discount = **$328.92/mo**. Drafted around the 9th of each month from William and Marlene's joint U.S. Bank checking (Debbie also on the account), so this isn't a CJ/Debbie out-of-pocket cost; the household discount means another household member (presumably Marlene) is also on Anthem. Member Services 800-333-3883. Plan G covers everything after the Part B deductible ($283 in 2026), which William pays himself. | confirmed (Anthem bill 2026-11-14) |
 
 ## Authorizations
