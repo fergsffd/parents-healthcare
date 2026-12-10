@@ -21,4 +21,4 @@ One row per provider. A provider seeing more than one patient gets one row with 
 |---|---|---|---|---|
 | CVS Pharmacy #11155 | Karen | no | off (MedImpact) | Famotidine, cetirizine, montelukast, amlodipine |
 | Walgreens #5324 | Karen | no | off (MedImpact) | Cyclosporine eye drops |
-| Longs Drug Stores California (CVS), Alameda, 510-523-4929, NPI 1306880745 | Marlene | no (90-day retail fills) | unknown | All 2026-07 to 2026-10 Part D fills. Check it's in Wellcare's network (preferred cost-sharing) for 2027 |
+| Longs Drug Stores California (CVS), Alameda, 510-523-4929, NPI 1306880745 | Marlene, William | no (90-day retail fills) | unknown | All 2026-07 to 2026-10 Part D fills. Wellcare 2027 **preferred** pharmacy, so tier 1 generics are $0 (CJ, 2026-12-10) |
