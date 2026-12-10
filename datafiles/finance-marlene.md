@@ -9,7 +9,7 @@ Scope: Social Security income and medical costs only. Not uploaded to Project Kn
 | Source | Gross/mo | Deductions | Net/mo | Paid | Status |
 |---|---|---|---|---|---|
 | Social Security (retirement), from 2026-12 benefit (paid 2027-01) | **$1,622.20** (COLA ≈3.6%) | Part B $209.40 | **$1,412.00** per BEV, before any Part D withholding | 3rd Wednesday | confirmed (SSA BEV 2026-12-10) |
-| Social Security, 2025-12 to 2026-11 benefits | $1,565.90 | Part B $202.90 | $1,363.00 | 3rd Wednesday | confirmed (SSA BEVs 2026-11-08, 2026-12-10) |
+| Social Security, 2025-12 to 2026-11 benefits | $1,565.90 | Part B $202.90 + Part D (HealthSpring) $58.10 = $261.00 | $1,304.90 actual deposit ($1,363.00 per BEV, which shows Part B only) | 3rd Wednesday | confirmed (SSA BEVs 2026-11-08, 2026-12-10) |
 | Social Security, 2025 | $1,523.30 | Part B $185.00 | $1,338.00 | | confirmed (SSA BEV 2026-11-08) |
 
 ## Expected 2027 changes
@@ -19,7 +19,9 @@ Scope: Social Security income and medical costs only. Not uploaded to Project Kn
 ## Social Security deposits
 | Date | Net amount | Expected net | Difference | Source |
 |---|---|---|---|---|
-| 2026-10-21 | $1,304.90 | $1,363.00 | −$58.10 | U.S. Bank statement 2026-11-16. The cents mean a Part D premium is withheld after SSA's whole-dollar rounding: almost certainly HealthSpring (open item #22) |
+| 2026-05-20, 06-17, 07-15, 08-19, 09-16 | $1,304.90 each | $1,304.90 | — | my Social Security payment history (screenshot 2026-12-10) |
+| 2026-10-21 | $1,304.90 | $1,304.90 | — | U.S. Bank statement 2026-11-16; payment history |
+| 2026-11-18 | $1,304.90 | $1,304.90 | — | payment history: benefit $1,565.90, Medicare premiums −$261.00 (Part B $202.90 + Part D $58.10), no other deductions |
 
 ## Medical payments (premiums and out-of-pocket)
 | Date | Payee | For | Amount | Paid from | EOB / claim | Status |
@@ -29,7 +31,7 @@ Scope: Social Security income and medical costs only. Not uploaded to Project Kn
 ## Annual totals
 | Year | SS gross (SSA-1099 box 5) | Medicare/plan premiums | Other medical out-of-pocket | Total medical | Notes |
 |---|---|---|---|---|---|
-| 2026 | expected **$18,790.80** (12 × $1,565.90, benefits for 2025-12 to 2026-11) | Part B $2,434.80 (12 × $202.90); Part D withheld ~$58.10/mo (confirm on SSA-1099); Anthem Medigap $328.92/mo | | | Check the SSA-1099 against these when it arrives in January. |
+| 2026 | expected **$18,790.80** (12 × $1,565.90, benefits for 2025-12 to 2026-11) | Part B $2,434.80 (12 × $202.90); Part D (HealthSpring) withheld $58.10/mo, confirmed in payment history; Anthem Medigap $328.92/mo | | | Check the SSA-1099 against these when it arrives in January. |
 
 ## Benefit-application snapshots (Extra Help / Medicare Savings Program)
 | Date | Combined monthly income | Countable assets | Source | Notes |
