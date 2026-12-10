@@ -8,7 +8,7 @@
 | Member ID (last 4) | | |
 | Medicare MBI (last 4) | | |
 | Part D | Wellcare Value Script (PDP) S4802-163, effective 2027-01-01. RxID last 4 5449, RxGroup last 4 2FGA, BIN 610014, PCN MEDDPRIME. Application 216252010 received 2026-10-25. Premium $66.90/mo = $5.30 plan + **$61.60 late-enrollment penalty** (LEP carried over from a prior plan). Payment method (SS withholding vs. billed) unknown. Member Services 888-550-5252. 2026 Part D plan: HealthSpring (plan name not stated; pharmacy benefit via Express Scripts) | confirmed (Wellcare letter 2026-10-29; HealthSpring member-portal email 2026-11-11) |
-| Supplemental / Medigap | | |
+| Supplemental / Medigap | Anthem Blue Cross: William has an Anthem account. Plan type, member ID and premium unknown. | reported (CJ, 2026-12-10) |
 
 ## Authorizations
 | Authorization | On file? | Date | Notes |
@@ -25,6 +25,7 @@
 - CJ holds the my Social Security login (reported 2026-11-08). Login.gov account created and linked to SSA 2026-11-17 (Face/Touch unlock added).
 - Medicare.gov account exists with electronic MSNs on (eMSN notice 2026-12-06).
 - HealthSpring member portal (myHealthSpring) and Express Scripts accounts created 2026-11-11 with hawkeye1sv@ as email.
+- Anthem Blue Cross account exists (reported 2026-12-10). CJ doesn't have access yet.
 
 ## Providers
 See `providers.md` (tag: William).
