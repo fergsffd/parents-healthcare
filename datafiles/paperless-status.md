@@ -21,7 +21,7 @@ CJ is verifying that he has a working login for every account. When an account i
 |---|---|---|---|---|
 | Medicare.gov (MSNs) | acct | ? | paperless | eMSN notice to hawkeye1sv@ 2026-12-06. Access check 2026-12-10: confirm CJ can log in. |
 | HealthSpring (Part D, through 2026-12-31) / Express Scripts | acct | ? | — | Portal accounts created 2026-11-11 with hawkeye1sv@. Plan ends 2026-12-31; don't bother switching to paperless. Access check 2026-12-10: confirm CJ can log in. Keep access into 2027 for the final EOB and LEP history. |
-| Anthem Blue Cross (supplement, reported 2026-12-10) | acct | — | — | CJ needs access. Next: log in or reset with William; get member ID last 4 and plan letter; set Email Preferences to hawkeye1sv@; turn off paper EOBs; ask about adding CJ as authorized rep. Member Services 800-333-3883. |
+| Anthem Blue Cross Medicare Supplement Plan G | acct | — | — | Paper premium bill received 2026-11-14 (scanned page 2 of 6). Member ID last 4 6658. CJ needs access. Next: log in or reset with William; set Email Preferences to hawkeye1sv@; turn off paper EOBs; ask about adding CJ as authorized rep. Member Services 800-333-3883. |
 | Login.gov (gateway to SSA) | acct | ? | n/a | Linked to SSA 2026-11-17; Face/Touch unlock added. Access check 2026-12-10: confirm CJ can log in. Make sure CJ has a second sign-in method in case the unlock is on William's phone. |
 | Gmail hawkeye1sv@ | acct | ? | n/a | Forwards to CJ (PHC/William). Access check 2026-12-10: confirm CJ can log in. Also check the password and recovery options. |
 | Outlook hawkeye-sv@ | acct | ? | n/a | Older address (seen 2018–2019). Find out whether any plan or provider still uses it. |
