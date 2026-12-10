@@ -1,6 +1,6 @@
 """
 Knowledge-status manifest for Parents' Healthcare.
-Shows which datafiles changed since the last manual upload to the claude.ai
+Shows which datafiles (except finance-*.md) changed since the last manual upload to the claude.ai
 Project Knowledge, and records a new upload point.
 
   python phc_knowledge_status.py          # list datafiles changed since last upload
@@ -31,7 +31,9 @@ def changed_since(commit: str | None) -> list[str]:
         # Never uploaded: every tracked datafile counts as changed.
         committed = git("ls-files", "datafiles/").splitlines()
     uncommitted = git("diff", "--name-only", "HEAD", "--", "datafiles/").splitlines()
-    return sorted(set(committed) | set(uncommitted))
+    # Finance files stay out of Project Knowledge (CJ's decision 2026-12-10).
+    return sorted(f for f in set(committed) | set(uncommitted)
+                  if not f.startswith("datafiles/finance-"))
 
 
 def main() -> None:

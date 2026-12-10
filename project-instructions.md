@@ -19,6 +19,7 @@ CJ is the sole coordinator. Goals, in order:
 - `providers.md` — shared provider directory, tagged by patient.
 - `paperless-status.md` — per patient, per sender: portal access, paperless enabled, proxy/authorized-rep status.
 - `open-items.md` — actions, disputes, deadlines.
+- `finance-william.md`, `finance-marlene.md`, `finance-karen.md` — Social Security income and medical payments, kept in the repo only (not uploaded to Project Knowledge).
 
 ## How to process an incoming item
 1. Identify the patient, sender, document type (EOB, MSN, bill, statement, notice, results, plan materials), and date.
@@ -27,6 +28,7 @@ CJ is the sole coordinator. Goals, in order:
 4. If it is an EOB with no bill yet: log it as "awaiting bill" so the later bill can be matched.
 5. If the sender is not yet paperless: make sure it appears in `paperless-status.md` and suggest the next step to switch it.
 6. If it changes coverage, providers, medications, or authorizations: update the profile section.
+7. If it involves money (SS deposit, premium, a payment against an EOB/bill): record it in that person's `finance-<person>.md`, linked to the EOB or claim. For a bank statement, extract only SS deposits and healthcare payments, then delete the statement.
 
 ## Data conventions
 - Record member IDs, Medicare numbers (MBI), and account numbers as **last 4 only**. Never record SSNs.

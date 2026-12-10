@@ -225,6 +225,8 @@ def _enforce_policy(items: list, text: str) -> list:
         v = str(item.get("value", "")).strip()
         if t not in STRIP_TYPES | LAST4_TYPES or len(v) < 3 or v not in text:
             continue
+        if _SSN_SHAPE_RE.match(v):
+            t = "SSN"
         if t != "Date of birth" and t != "Street address" and _MONEY_RE.match(v):
             continue
         if t == "Date of birth" and not _labeled(v, text, _DOB_CONTEXT_RE, 40, 15):
@@ -271,7 +273,10 @@ def masked(item: dict) -> str:
 
 _MBI_CHARS = "AC-HJKMNP-RT-Y"
 _SAFETY_PATTERNS = [
-    ("SSN", re.compile(r"\b(\d{3}-\d{2}-\d{4})\b")),
+    # SSA claim numbers are the SSN plus a 1-2 letter beneficiary code (BIC), e.g.
+    # 123-45-6789A or 123456789HA; old Medicare HICNs use the same format.
+    ("SSN", re.compile(r"(?<![\w-])(\d{3}-\d{2}-\d{4}(?:[A-Z]{1,2}\d?)?)(?![\w-])")),
+    ("SSN", re.compile(r"(?<![\w-])(\d{9}[A-Z]{1,2}\d?)(?![\w-])")),
     ("SSN", re.compile(r"(?i)\b(?:ssn|social\s+security(?:\s+(?:number|no\.?))?)\s*[:#]?\s*(\d{9})\b")),
     ("Medicare MBI", re.compile(
         rf"\b([1-9][{_MBI_CHARS}][{_MBI_CHARS}0-9]\d-?[{_MBI_CHARS}][{_MBI_CHARS}0-9]\d-?"
@@ -292,6 +297,15 @@ _SAFETY_PATTERNS = [
     # USPS Intelligent Mail barcode rendered as text: encodes ZIP+4 and delivery point
     ("Postal barcode", re.compile(r"\b([ADFT]{65})\b")),
 ]
+# In a Social Security document, "claim number" is the SSN-based SSA claim number,
+# never a medical claim, so it is stripped even without a letter suffix.
+_SSA_DOC_RE = re.compile(r"(?i)social\s+security\s+administration|\bSSA\b")
+_SSA_CLAIM_RE = re.compile(
+    r"(?i)\bclaim\s*(?:number|no\.?|#)\s*[:#]?\s*(\d{3}-?\d{2}-?\d{4}(?:\s?[A-Z]{1,2}\d?)?)(?![\w-])")
+# A model-detected value shaped like an SSN or SSA claim number is always typed SSN
+# (fully stripped, and never kept by the claim-label guard in redact_text).
+_SSN_SHAPE_RE = re.compile(r"^(?:\d{3}-\d{2}-\d{4}(?:\s?[A-Z]{1,2}\d?)?|\d{9}\s?[A-Z]{1,2}\d?)$")
+
 # Contiguous 13-19 digits, or the printed groupings real cards use (4-4-4-4[-3], Amex 4-6-5).
 # A loose "digit, optional space" pattern chained unrelated fields (a year, claim number,
 # and pharmacy ID on one table row) into Luhn-valid runs and wiped out claim data.
@@ -324,6 +338,9 @@ def find_by_regex(text: str) -> list:
             if kind not in ("Date of birth", "Postal barcode") and sum(c.isdigit() for c in v) < 4:
                 continue
             found.setdefault(v, {"value": v, "type": kind, "source": "regex"})
+    if _SSA_DOC_RE.search(text):
+        for m in _SSA_CLAIM_RE.finditer(text):
+            found.setdefault(m.group(1), {"value": m.group(1), "type": "SSN", "source": "regex"})
     for m in _CARD_RE.finditer(text):
         digits = re.sub(r"\D", "", m.group(1))
         if 13 <= len(digits) <= 19 and _CARD_IIN_RE.match(digits) and _luhn_ok(digits):

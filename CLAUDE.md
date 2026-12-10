@@ -7,7 +7,7 @@ This repo tracks healthcare communications for three people CJ coordinates care 
 The full rules for handling an incoming document live in `project-instructions.md`. Follow them whenever you update `datafiles/`.
 
 ## Layout
-- `datafiles/`: `karen.md`, `william.md`, `marlene.md`, `providers.md`, `paperless-status.md`, `open-items.md`
+- `datafiles/`: `karen.md`, `william.md`, `marlene.md`, `providers.md`, `paperless-status.md`, `open-items.md`, and `finance-<person>.md` for each person
 - `utilities/`: scripts (`phc_redactor.py`, sync, config loader)
 - `services/`: reference copies of systemd unit files. The installed units are in `~/.config/systemd/user`.
 - `phc-config.yaml`: per-host config. It contains no secrets.
@@ -32,6 +32,13 @@ The full rules for handling an incoming document live in `project-instructions.m
 - Mark facts as **confirmed** when they come from a document and **reported** when CJ stated them.
 - Keep each person's medical details in their own file.
 - When CJ or Debbie pay an out-of-pocket cost, flag it in `open-items.md` with "→ CoS" so it gets carried into Chief of Staff.
+
+## Finances
+Added 2026-12-10, CJ's decision, agreed with Chief of Staff. PHC tracks each person's Social Security income and medical costs in `datafiles/finance-<person>.md`, and nothing else.
+- Bank statements are extract-then-delete. Copy only the SS deposits and healthcare payments, then delete the original, the redacted text and the `@eaDir` files. SSA-1099s and SSA letters are kept, redacted.
+- Payments from the parents' own accounts are not → CoS, even where Debbie is a joint holder. CJ and Debbie manage those accounts.
+- Finance files are left out of Project Knowledge uploads (`phc_knowledge_status.py` skips them).
+- SSA claim numbers are SSN-based. The redactor strips them, suffix included; never truncate them.
 
 ## Sync
 Single git path (CJ chose this 2026-10-27): the deploy-key clone carries datafiles and scripts. `utilities/phc_knowledge_status.py` lists datafiles changed since the last Project Knowledge upload; `mark` records a new upload point in `knowledge-status.txt`. Uploads are manual: delete the old file, then upload the new one.
