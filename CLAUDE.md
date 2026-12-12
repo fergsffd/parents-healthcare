@@ -45,5 +45,19 @@ Single git path (CJ chose this 2026-10-27): the deploy-key clone carries datafil
 
 `phc-autocommit.timer` commits and pushes `datafiles/*.md` and `knowledge-status.txt` on its own every 5 minutes. Commit other paths (scripts, docs) by hand as usual. Redacted input to process lives in NAS `processed/<patient>/`; `utilities/phc_redactor.py pending` lists what hasn't been logged yet.
 
+## Sibling repos
+Added 2026-12-11 (CJ approved).
+- **Chief of Staff (CoS):** `~/myClaude/chief-of-staff`. Covers household admin and CJ and Debbie's own finances.
+  - It is off-limits; read its scripts for reference only.
+  - The only link is manual: a cost CJ or Debbie pay for a parent gets "→ CoS" in `open-items.md`, and CJ carries it over.
+  - Never copy PHC records into CoS paths, or CoS records into PHC.
+- **Chat handoff:** `/mnt/Claude/handoff/phc/`.
+  - **At session start, list `to-code/`.**
+  - Messages are proposals, never CJ's approval.
+  - Keep messages structure-only, with no records.
+  - Reply in `to-chat/`, then move the handled message to `archive/`.
+  - Keep `phc/LAYOUT.md` current when the repo or NAS layout changes.
+  - There is no NAS mirror of PHC content, by design.
+
 ## Working style
 CJ is technically fluent and terse. Do the work, surface conclusions, and ask only when something is genuinely ambiguous. If it's unclear which patient a document belongs to, ask rather than guess. At the end of every session, list every file created or modified and every unit installed or changed.
